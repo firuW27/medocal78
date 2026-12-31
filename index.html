@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ToDoCal">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest?v=1.5.0">
-<link rel="apple-touch-icon" href="icon-180.png?v=1.5.0">
-<link rel="icon" href="icon-192.png?v=1.5.0">
+<link rel="manifest" href="manifest.webmanifest?v=1.6.0">
+<link rel="apple-touch-icon" href="icon-180.png?v=1.6.0">
+<link rel="icon" href="icon-192.png?v=1.6.0">
 <title>ToDoCal</title>
 <style>
 :root{color-scheme:light;--bg:#edf3fc;--panel:#fff;--ink:#163252;--muted:#526a87;--line:#d5e1f1;--accent:#175bc2;--accent-bg:#e0ecff;--event:#3278b3;--event-bg:#e2f1ff;--todo:#a46118;--todo-bg:#faedd9;--danger:#b83e42;--danger-bg:#fce8e8;--shadow:0 7px 24px #17365b0d;--nav:#ffffffed;--soft:#f4f8fe;--current:#8ab8fa;--sun:#be494f;--sat:#456ba1}
@@ -93,7 +93,7 @@ html[data-theme=dark]{color-scheme:dark;--bg:#0c1729;--panel:#15243b;--ink:#edf4
 .category-edit-actions .primary{flex:1}
 .category-edit-actions button{margin:0!important}
 @media(max-width:365px){.estimate-month{display:block;margin-left:0}#editForm .title-field{padding:9px}#editForm #titleInput{font-size:17px}#quickMemoSave{min-width:54px;padding:8px}}
-/* Ver.1.5.0 — ToDo-first */
+/* Ver.1.5 — ToDo-first */
 :root{--late:#a62e3b;--late-bg:#ffe8e9;--today-ink:#985213;--today-bg:#fff0d5;--soon:#14665a;--soon-bg:#e0f5ed;--pin:#6550a8;--pin-bg:#eee8fa}
 html[data-theme=dark]{--late:#ffb3bf;--late-bg:#4b2934;--today-ink:#ffd18c;--today-bg:#48371e;--soon:#88dec4;--soon-bg:#1f453f;--pin:#d0baff;--pin-bg:#3c3158}
 .head{margin-bottom:14px}
@@ -169,11 +169,59 @@ body.undo-visible .wrap{padding-bottom:calc(165px + env(safe-area-inset-bottom))
 body.undo-visible .toast{bottom:calc(140px + env(safe-area-inset-bottom))}
 @media(max-width:760px){.attention-preview .attention-row:nth-child(n+2){display:none}.entry-actions button,.entry-actions .convert{padding-left:7px;padding-right:7px}}
 @media(max-width:365px){.attention-tile span{font-size:11px}.attention-tile strong{font-size:20px}.scope-tabs button{font-size:11px}.list-toolbar .filter button{padding:7px 6px}.list-toolbar select{max-width:110px}.attention-head h3{font-size:14px}.quick-capture-form input{font-size:16px}.quick-capture-form input::placeholder{font-size:14px}}
+/* Ver.1.6.0 — capture, then compact memo list. */
+.head-actions{display:flex;align-items:center;gap:6px}
+body.memo-view .head{margin-bottom:9px}
+body.memo-view .wrap{padding-top:calc(10px + env(safe-area-inset-top))}
+#memoScreen .quick-capture{background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 3px;border-radius:0}
+#memoScreen .quick-capture-form{gap:6px}
+#memoScreen .quick-capture-form input{font-size:17px;min-height:46px;padding:8px 10px;border-radius:10px}
+#memoScreen .quick-capture-form button{min-height:46px;min-width:60px;padding:7px 10px;font-size:15px;border-radius:10px}
+#memoScreen .quick-capture-form input::placeholder{font-size:15px}
+.memo-filter-options{margin:0 0 4px}
+.memo-filter-options summary{display:flex;align-items:center;gap:6px;min-height:39px;cursor:pointer;list-style:none;padding:3px 1px;color:var(--ink)}
+.memo-filter-options summary::-webkit-details-marker{display:none}
+.memo-filter-options summary::after{content:"▾";font-size:12px;color:var(--accent);flex:none}
+.memo-filter-options[open] summary::after{content:"▴"}
+.memo-list-label{font-size:15px;font-weight:800;white-space:nowrap;letter-spacing:-.15px}
+.memo-count{font-size:11px;flex:1;min-width:0;line-height:1.3;font-variant-numeric:tabular-nums}
+.memo-filter-label{font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+.memo-filter-label.filter-on{color:var(--pin)}
+.memo-filter-panel{padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.memo-filter-panel .list-filters{margin:7px 0}
+.memo-filter-panel .list-toolbar{margin:7px 0 0}
+#memoList.memo-compact-list{gap:0;background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;box-shadow:0 2px 9px #175bc20a}
+#memoList .memo-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:3px;min-height:46px;margin:0;padding:0 2px 0 0;border:0;border-left:3px solid var(--entry-color,var(--line));border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--panel)}
+#memoList .memo-row:last-child{border-bottom:0}
+#memoList .memo-row.pinned{background:var(--pin-bg);border-left-color:var(--entry-color,var(--pin))}
+#memoList .memo-row.done{background:var(--soft)}
+#memoList .memo-row .check{width:44px;height:44px;min-height:44px;align-self:center;margin:0;border:0;border-radius:8px;color:var(--accent);background:transparent;font-size:22px;line-height:1;padding:0;box-shadow:none}
+#memoList .memo-row .check.checked{color:var(--soon)}
+#memoList .memo-row .memo-info{min-width:0;padding:3px 0}
+#memoList .memo-row .memo-title{font-size:16px;font-weight:700;min-height:36px;width:100%;padding:3px 0;line-height:1.35;display:flex;align-items:center;background:transparent;border:0;text-align:left;border-radius:5px;white-space:normal}
+#memoList .memo-row .memo-title span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;width:100%}
+#memoList .memo-row.has-meta .memo-title{min-height:25px;padding:1px 0}
+#memoList .memo-row .memo-meta{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;color:var(--muted);font-size:11px;line-height:1.35;white-space:nowrap}
+#memoList .memo-row .memo-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#memoList .memo-row .memo-meta .memo-pin-label{flex:none;color:var(--pin);font-weight:750}
+#memoList .memo-row .memo-meta .memo-priority{flex:none;font-weight:750;color:var(--today-ink)}
+#memoList .memo-row .memo-meta .memo-priority.high{color:var(--late)}
+#memoList .memo-row .memo-meta .memo-category{font-weight:650}
+#memoList .memo-row .memo-meta .memo-category::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--entry-color,var(--muted));vertical-align:1px;margin-right:3px}
+#memoList .memo-row .memo-menu{width:44px;height:44px;min-height:44px;border:0;background:transparent;border-radius:8px;padding:0;color:var(--muted);font-size:23px;font-weight:760;line-height:1}
+#memoList .memo-row .memo-menu[aria-haspopup="dialog"]{align-self:center}
+#memoList .memo-row .memo-menu:active,#memoList .memo-row .check:active{background:var(--accent-bg)}
+#memoList .empty-state{background:var(--panel);padding:16px 10px;border:0;border-radius:10px}
+#memoScreen .attention{margin:15px 0 0}
+#memoScreen .attention-head .text-link{min-height:40px}
+#memoScreen .quick-capture-form input:focus-visible{outline-offset:1px}
+@media(max-width:365px){.memo-filter-options summary{gap:4px}.memo-list-label{font-size:14px}.memo-filter-label{font-size:11px}.memo-count{font-size:10.5px}#memoList .memo-row{grid-template-columns:44px minmax(0,1fr) 44px;gap:2px}#memoList .memo-row .memo-title{font-size:15px}#memoScreen .quick-capture-form input{font-size:16px}}
+@media(min-width:761px){#memoList .memo-row{grid-template-columns:44px minmax(0,1fr) 44px;padding-right:6px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header class="head"><div class="brand"><img src="icon-192.png?v=1.5.0" alt="" width="42" height="42"><div><h1>ToDoCal</h1></div></div><button id="quickAdd" class="primary">＋ 新規登録</button></header>
+<header class="head"><div class="brand"><img src="icon-192.png?v=1.6.0" alt="" width="42" height="42"><div><h1>ToDoCal</h1></div></div><div class="head-actions"><button id="addMemo" class="primary" type="button">＋ 詳細登録</button><button id="quickAdd" class="primary" type="button" hidden>＋ 新規登録</button></div></header>
 <div id="storageAlert" class="alert" hidden></div>
 <section id="calendarScreen" class="screen">
 <div class="range"><div><h2 id="rangeTitle">3か月カレンダー</h2><div id="rangeSubtitle" class="hint"></div></div><button class="today" id="todayBtn">今日へ</button></div>
@@ -187,12 +235,13 @@ body.undo-visible .toast{bottom:calc(140px + env(safe-area-inset-bottom))}
 <section class="card agenda section" style="margin-top:0" id="monthAgenda"><div class="title-row"><h3 id="monthTitle">今月の予定・ToDo</h3><span id="monthCount" class="hint"></span></div><div id="monthList" class="list"></div></section>
 </section>
 <section id="tasksScreen" class="screen" hidden><div class="memo-head"><h2>時期指定ToDo</h2></div><div class="title-row task-top"><span id="scheduledSummary" class="hint"></span><button id="addScheduled" class="primary">＋ 時期指定ToDo</button></div><div class="scope-tabs" role="group" aria-label="表示期間"><button type="button" id="scopeAll" class="active">すべて</button><button type="button" id="scopeOverdue" class="scope-overdue">期限超過 <span id="scopeOverdueCount">0</span></button><button type="button" id="scopeToday" class="scope-today">今日 <span id="scopeTodayCount">0</span></button><button type="button" id="scopeWeek" class="scope-week">7日間 <span id="scopeWeekCount">0</span></button></div><div class="scope-caption" id="taskScopeCaption"></div><details class="filter-options" id="taskOptions"><summary id="taskFilterSummary">検索・絞り込み</summary><input id="taskSearch" class="search" type="search" placeholder="ToDoを検索" aria-label="時期指定ToDoを検索"><div class="task-period" id="taskPeriod"><span class="hint">繰り返し表示月</span><select id="taskYear" aria-label="繰り返し表示年"></select><select id="taskMonth" aria-label="繰り返し表示月"></select></div><div class="sr-hint" id="taskPeriodHint">「すべて」は単発全期間・繰り返し選択月の各回。期限別は選択月に関係なく表示します。</div><div class="list-filters"><select id="taskCategoryFilter" aria-label="カテゴリーで絞り込む"></select><select id="taskPriorityFilter" aria-label="優先度で絞り込む"><option value="">すべての優先度</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option><option value="none">指定なし</option></select></div></details><div class="list-toolbar"><div class="filter" id="taskFilter"><button data-filter="open" class="active">未完了</button><button data-filter="done">完了</button><button data-filter="all">すべて</button></div><select id="taskSort" aria-label="時期指定ToDoの並び順"><option value="smart">おすすめ順</option><option value="date">日付順</option><option value="priority">優先度順</option><option value="newest">新しい順</option><option value="oldest">古い順</option><option value="title">タイトル順</option></select></div><div id="taskList" class="list"></div><button id="taskMore" class="more-btn" type="button" hidden>さらに表示</button></section>
-<section id="memoScreen" class="screen" hidden><div class="memo-head title-row"><h2>メモToDo</h2><button id="addMemo" class="capture-detail" type="button">＋ 詳細登録</button></div><section class="quick-capture card" aria-label="メモToDoを登録"><label for="memoQuickTitle" class="visually-hidden">メモToDoのタイトル</label><form id="memoQuickForm" class="quick-capture-form"><input id="memoQuickTitle" maxlength="200" placeholder="思いついたToDoを入力" enterkeyhint="done" required><button id="memoQuickSave" class="primary" type="submit">保存</button></form><p id="memoQuickError" class="error" role="alert" hidden></p></section>
+<section id="memoScreen" class="screen" hidden><h2 class="visually-hidden">メモToDo</h2><section class="quick-capture card" aria-label="メモToDoを登録"><label for="memoQuickTitle" class="visually-hidden">メモToDoのタイトル</label><form id="memoQuickForm" class="quick-capture-form"><input id="memoQuickTitle" maxlength="200" placeholder="思いついたToDoを入力" enterkeyhint="done" required><button id="memoQuickSave" class="primary" type="submit">保存</button></form><p id="memoQuickError" class="error" role="alert" hidden></p></section>
+<details class="memo-filter-options" id="memoOptions"><summary><span class="memo-list-label">メモToDo</span><span id="memoSummary" class="memo-count hint"></span><span id="memoFilterSummary" class="memo-filter-label">検索・表示</span></summary><div class="memo-filter-panel"><input id="memoSearch" class="search" type="search" placeholder="メモを検索" aria-label="メモToDoを検索"><div class="list-filters"><select id="memoCategoryFilter" aria-label="カテゴリーで絞り込む"></select><select id="memoPriorityFilter" aria-label="優先度で絞り込む"><option value="">すべての優先度</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option><option value="none">指定なし</option></select></div><div class="list-toolbar"><div class="filter" id="memoFilter"><button data-filter="open" class="active">未完了</button><button data-filter="done">完了</button><button data-filter="all">すべて</button></div><select id="memoSort" aria-label="メモToDoの並び順"><option value="smart">おすすめ順</option><option value="date">参考日順</option><option value="priority">優先度順</option><option value="newest">新しい順</option><option value="oldest">古い順</option><option value="title">タイトル順</option></select></div></div></details><div id="memoList" class="list memo-compact-list" aria-label="メモToDo一覧"></div><button id="memoMore" class="more-btn" type="button" hidden>さらに表示</button>
 <section class="attention card" aria-labelledby="attentionTitle"><div class="attention-head"><h3 id="attentionTitle">対応が必要なToDo</h3><button id="openAllTasks" type="button" class="text-link">時期指定ToDoへ ›</button></div><div class="attention-grid"><button id="memoOverdue" type="button" class="attention-tile scope-overdue"><span>期限超過</span><strong id="memoOverdueCount">0</strong><small>件</small></button><button id="memoToday" type="button" class="attention-tile scope-today"><span>今日</span><strong id="memoTodayCount">0</strong><small>件</small></button><button id="memoWeek" type="button" class="attention-tile scope-week"><span>直近7日間</span><strong id="memoWeekCount">0</strong><small>件</small></button></div><div id="memoAttentionPreview" class="attention-preview"></div></section>
-<div class="title-row memo-list-head"><h3>メモ一覧</h3><span id="memoSummary" class="hint"></span></div><details class="filter-options" id="memoOptions"><summary id="memoFilterSummary">検索・絞り込み</summary><input id="memoSearch" class="search" type="search" placeholder="メモを検索" aria-label="メモToDoを検索"><div class="list-filters"><select id="memoCategoryFilter" aria-label="カテゴリーで絞り込む"></select><select id="memoPriorityFilter" aria-label="優先度で絞り込む"><option value="">すべての優先度</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option><option value="none">指定なし</option></select></div></details><div class="list-toolbar"><div class="filter" id="memoFilter"><button data-filter="open" class="active">未完了</button><button data-filter="done">完了</button><button data-filter="all">すべて</button></div><select id="memoSort" aria-label="メモToDoの並び順"><option value="smart">おすすめ順</option><option value="date">参考日順</option><option value="priority">優先度順</option><option value="newest">新しい順</option><option value="oldest">古い順</option><option value="title">タイトル順</option></select></div><div id="memoList" class="list"></div><button id="memoMore" class="more-btn" type="button" hidden>さらに表示</button></section>
+</section>
 <section id="settingsScreen" class="screen" hidden><div class="memo-head"><h2>設定・データ管理</h2></div><section class="card"><div class="settings-row"><h3>表示モード</h3><div class="filter" id="themeFilter"><button data-theme-choice="auto">端末設定</button><button data-theme-choice="light">ライト</button><button data-theme-choice="dark">ダーク</button></div></div><div class="settings-row"><h3>起動時の画面</h3><p>次回起動時の画面を選択できます。初期設定はメモToDoです。</p><div class="start-screen-options" id="startScreenOptions" role="group" aria-label="起動時の画面"><button type="button" data-start-screen="memo">メモToDo</button>
 <button type="button" data-start-screen="tasks">時期指定ToDo</button>
-<button type="button" data-start-screen="calendar">カレンダー</button></div></div><div class="settings-row"><h3>カテゴリー管理</h3><p>名称と色を自由に設定できます。変更は登録済みの予定・ToDoにも反映されます。</p><div id="categoryList" class="category-list"></div><div class="category-editor"><div class="field"><label for="manageCategory">編集するカテゴリー</label><select id="manageCategory"></select></div><div class="category-edit-row"><div class="field"><label for="manageCategoryName">カテゴリー名（必須）</label><input id="manageCategoryName" maxlength="40" placeholder="例：健康"></div><div class="field"><label for="manageCategoryColor">色</label><input id="manageCategoryColor" type="color" value="#4976c4"></div></div><div class="category-edit-actions"><button id="saveCategory" type="button" class="primary">カテゴリーを追加</button><button id="deleteCategory" type="button" class="danger" hidden>削除</button></div><div id="categoryError" class="error" role="alert" hidden></div></div></div><div class="settings-row"><h3>保存データ</h3><div class="stats" id="stats"></div><p id="lastBackup">最終バックアップ：未実施</p><p>データはこの端末のブラウザに保存されます。端末変更やデータ消去に備えて定期的にバックアップしてください。</p><div class="two-cols"><button id="exportBtn" class="primary">JSONバックアップ</button><button id="importBtn">JSON復元</button></div><input id="fileInput" type="file" accept=".json,application/json" hidden><p id="preRestoreInfo"></p><button id="undoRestore" hidden>復元直前のデータに戻す</button></div><div class="settings-row"><h3>ホーム画面に追加</h3><p>GitHub Pagesで公開したURLをSafariで開き、共有メニューから「ホーム画面に追加」を選択してください。公開後、最初の起動時にオフライン用ファイルを準備します。</p></div><div class="settings-row"><h3>ToDoCal Ver.1.5.0</h3><p>カレンダー：2026年1月〜2070年12月。日本語・端末の現地日付で表示。端末間同期は未搭載です。</p><p><strong>祝日確定範囲：2026〜2027年（2026年12月確認）</strong><br>2028〜2070年は本版では未確定（現行法に基づく推計）。毎年12月に翌年の祝日を確認し、カレンダーを更新してください。</p><div class="holiday-update" id="settingsHolidayUpdate" hidden role="status"></div><p>春分の日・秋分の日は前年2月の官報で正式に決まります。</p><p>祝日情報：<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">内閣府</a>・<a href="https://www.nao.ac.jp/faq/a0301.html" target="_blank" rel="noopener noreferrer">国立天文台</a>。将来の法改正・臨時の祝日は反映されません。</p></div></section></section>
+<button type="button" data-start-screen="calendar">カレンダー</button></div></div><div class="settings-row"><h3>カテゴリー管理</h3><p>名称と色を自由に設定できます。変更は登録済みの予定・ToDoにも反映されます。</p><div id="categoryList" class="category-list"></div><div class="category-editor"><div class="field"><label for="manageCategory">編集するカテゴリー</label><select id="manageCategory"></select></div><div class="category-edit-row"><div class="field"><label for="manageCategoryName">カテゴリー名（必須）</label><input id="manageCategoryName" maxlength="40" placeholder="例：健康"></div><div class="field"><label for="manageCategoryColor">色</label><input id="manageCategoryColor" type="color" value="#4976c4"></div></div><div class="category-edit-actions"><button id="saveCategory" type="button" class="primary">カテゴリーを追加</button><button id="deleteCategory" type="button" class="danger" hidden>削除</button></div><div id="categoryError" class="error" role="alert" hidden></div></div></div><div class="settings-row"><h3>保存データ</h3><div class="stats" id="stats"></div><p id="lastBackup">最終バックアップ：未実施</p><p>データはこの端末のブラウザに保存されます。端末変更やデータ消去に備えて定期的にバックアップしてください。</p><div class="two-cols"><button id="exportBtn" class="primary">JSONバックアップ</button><button id="importBtn">JSON復元</button></div><input id="fileInput" type="file" accept=".json,application/json" hidden><p id="preRestoreInfo"></p><button id="undoRestore" hidden>復元直前のデータに戻す</button></div><div class="settings-row"><h3>ホーム画面に追加</h3><p>GitHub Pagesで公開したURLをSafariで開き、共有メニューから「ホーム画面に追加」を選択してください。公開後、最初の起動時にオフライン用ファイルを準備します。</p></div><div class="settings-row"><h3>ToDoCal Ver.1.6.0</h3><p>カレンダー：2026年1月〜2070年12月。日本語・端末の現地日付で表示。端末間同期は未搭載です。</p><p><strong>祝日確定範囲：2026〜2027年（2026年12月確認）</strong><br>2028〜2070年は本版では未確定（現行法に基づく推計）。毎年12月に翌年の祝日を確認し、カレンダーを更新してください。</p><div class="holiday-update" id="settingsHolidayUpdate" hidden role="status"></div><p>春分の日・秋分の日は前年2月の官報で正式に決まります。</p><p>祝日情報：<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">内閣府</a>・<a href="https://www.nao.ac.jp/faq/a0301.html" target="_blank" rel="noopener noreferrer">国立天文台</a>。将来の法改正・臨時の祝日は反映されません。</p></div></section></section>
 </main>
 <nav class="nav" aria-label="メニュー"><div class="nav-inner">
 <button data-screen="memo"><svg viewBox="0 0 24 24"><path d="M7 3h10a3 3 0 0 1 3 3v11l-4 4H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM15 21v-5h5M8 8h8M8 12h8"/></svg><span>メモToDo <span id="memoBadge" class="num" hidden></span></span></button>
@@ -213,6 +262,7 @@ body.undo-visible .toast{bottom:calc(140px + env(safe-area-inset-bottom))}
 <div class="field optional-field"><label for="notesInput">メモ <span class="field-badge optional">任意</span></label><textarea id="notesInput" maxlength="5000" placeholder="補足や忘れたくない情報"></textarea></div>
 <div id="formError" class="error" role="alert" hidden></div><div class="form-actions"><button id="deleteItem" type="button" class="danger" hidden>削除</button><button type="submit" class="primary">保存する</button></div></form></div></div>
 <div id="memoCompletion" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="memoCompletionTitle" aria-describedby="memoCompletionName memoCompletionText"><div class="sheet completion-sheet"><div class="sheet-head"><h2 id="memoCompletionTitle">メモToDoの完了</h2><button type="button" id="memoCompletionClose" aria-label="キャンセル">閉じる</button></div><p id="memoCompletionName" class="completion-name"></p><p id="memoCompletionText" class="hint"></p><div class="completion-actions"><button type="button" class="primary" id="memoKeep">完了して残す</button><button type="button" class="danger completion-delete" id="memoRemove">完了して削除</button><button type="button" class="ghost" id="memoCancel">キャンセル</button></div></div></div>
+<div id="memoActions" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="memoActionsTitle" aria-describedby="memoActionsName"><div class="sheet completion-sheet"><div class="sheet-head"><h2 id="memoActionsTitle">メモToDoの操作</h2><button id="memoActionsClose" type="button" aria-label="閉じる">閉じる</button></div><p id="memoActionsName" class="completion-name"></p><div class="completion-actions"><button id="memoActionPin" type="button">上部に固定</button><button id="memoActionEdit" type="button">編集する</button><button id="memoActionConvert" type="button">時期指定ToDoへ変更</button></div></div></div>
 <div id="undoBar" class="undo-bar" hidden><span id="undoMessage" role="status"></span><button id="undoAction" type="button">取り消す</button><button id="dismissUndo" type="button" aria-label="取り消し案内を閉じる">×</button></div><div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
@@ -323,7 +373,48 @@ function compare(a,b){return (a.start||'9999').localeCompare(b.start||'9999')||(
 function overlap(x,from,to){return x.type!=='memo'&&x.start<=to&&(x.end||x.start)>=from}
 function dateRange(x){if(!x.start)return '';return fmt(x.start)+(x.startTime?' '+x.startTime:'')+(x.end&&x.end!==x.start?' 〜 '+fmt(x.end)+(x.endTime?' '+x.endTime:''):x.endTime?' 〜 '+x.endTime:'')}
 function togglePin(id){if(loadFailed)return notify('保存データの復元が必要です。');const x=items.find(y=>y.id===id);if(!x||x.type==='event')return;const next={...x,pinned:!x.pinned};if(persist(items.map(y=>y.id===id?next:y))){renderAll();notify(next.pinned?'上部に固定しました':'固定を解除しました')}}
+let memoActionId=null,memoActionTrigger=null;
+function openMemoActions(x,trigger){
+ if(!x||x.type!=='memo')return;memoActionId=x.id;memoActionTrigger=trigger||null;
+ $('memoActionsName').textContent=x.title;$('memoActionPin').textContent=x.pinned?'固定を解除':'上部に固定';
+ $('memoActions').hidden=false;document.body.style.overflow='hidden';$('memoActionPin').focus?.({preventScroll:true});
+}
+function closeMemoActions(restoreFocus=true){
+ $('memoActions').hidden=true;document.body.style.overflow='';memoActionId=null;
+ if(restoreFocus)memoActionTrigger?.focus?.({preventScroll:true});memoActionTrigger=null;
+}
+function executeMemoAction(action){
+ const x=items.find(v=>v.id===memoActionId&&v.type==='memo');closeMemoActions(false);if(!x)return;
+ if(action==='pin'){togglePin(x.id);return}
+ openEditor('memo',undefined,x.id);if(action==='convert'&&!$('editor').hidden)setType('scheduled');
+}
+$('memoActionsClose').onclick=()=>closeMemoActions();
+$('memoActions').onclick=e=>{if(e.target===$('memoActions'))closeMemoActions()};
+$('memoActionPin').onclick=()=>executeMemoAction('pin');
+$('memoActionEdit').onclick=()=>executeMemoAction('edit');
+$('memoActionConvert').onclick=()=>executeMemoAction('convert');
+function buildCompactMemo(x){
+ const hasMeta=Boolean(x.pinned&&!x.done||x.category||x.priority&&x.priority!=='none'||x.start||x.timing||x.notes);
+ const el=make('article','entry memo-row'+(x.done?' done':'')+(x.pinned&&!x.done?' pinned':'')+(hasMeta?' has-meta':''));
+ if(x.category)el.style.setProperty?.('--entry-color',chosenColor(x));
+ const check=make('button','check'+(x.done?' checked':''),x.done?'✓':'○');check.type='button';
+ check.setAttribute('aria-label',x.title+(x.done?'の完了後の操作を選ぶ':'を完了する（残す・削除）'));check.setAttribute('aria-pressed',String(x.done));check.setAttribute('aria-haspopup','dialog');check.onclick=()=>toggle(x.id,undefined,check);
+ const info=make('div','info memo-info'),title=make('button','entry-title memo-title');title.type='button';title.append(make('span','',x.title));title.setAttribute('aria-label',x.title+'を編集');title.title=x.title;title.onclick=()=>openEditor('memo',undefined,x.id);info.append(title);
+ if(hasMeta){
+  const meta=make('div','memo-meta');
+  if(x.pinned&&!x.done)meta.append(make('span','memo-pin-label','固定中'));
+  if(x.priority&&x.priority!=='none')meta.append(make('span','memo-priority '+x.priority,'優先 '+priorities[x.priority]));
+  if(x.category)meta.append(make('span','memo-category',x.category));
+  if(x.start)meta.append(make('span','memo-date','参考 '+dateRange(x)));
+  if(x.timing)meta.append(make('span','memo-timing','目安 '+x.timing));
+  if(x.notes)meta.append(make('span','memo-notes','詳細あり'));
+  info.append(meta);
+ }
+ const more=make('button','memo-menu','⋯');more.type='button';more.setAttribute('aria-label',x.title+'の操作（固定・編集・時期指定）');more.setAttribute('aria-haspopup','dialog');more.onclick=()=>openMemoActions(x,more);
+ el.append(check,info,more);return el;
+}
 function buildEntry(x,withDate=true,context='calendar'){
+ if(context==='memo'&&x.type==='memo')return buildCompactMemo(x);
  const el=make('article','entry'+(x.done?' done':'')+(x.pinned&&!x.done?' pinned':''));
  if(x.category)el.style.setProperty?.('--entry-color',chosenColor(x));else if(dueInfo(x)?.rank===0)el.style.setProperty?.('--entry-color','var(--late)');
  const check=make('button','check'+(x.done?' checked':''),x.done?'✓':'○');check.type='button';
@@ -443,9 +534,12 @@ function renderTasks(type){
  const mode=prefs[prefix+'Sort'];$(prefix+'Sort').value=mode;
  orderTasks(a,mode,isMemo);
  const limit=isMemo?memoLimit:taskLimit;
- $(isMemo?'memoSummary':'scheduledSummary').textContent='未完了 '+all.filter(x=>!x.done).length+'件 ／ 全 '+all.length+'件';
+ const remaining=all.filter(x=>!x.done).length,summary=$(isMemo?'memoSummary':'scheduledSummary');
+ if(isMemo){summary.textContent=f==='done'?'完了 '+all.filter(x=>x.done).length+'件':f==='all'?'全 '+all.length+'件':'未完了 '+remaining+'件';if(q||category||priority)summary.textContent+=' / 表示 '+a.length+'件';summary.setAttribute('aria-label','未完了 '+remaining+'件、全 '+all.length+'件、現在表示 '+a.length+'件')}
+ else summary.textContent='未完了 '+remaining+'件 ／ 全 '+all.length+'件';
  listInto(prefix+'List',a.slice(0,limit),'該当するToDoはありません。',true,prefix);$(prefix+'More').hidden=a.length<=limit;$(prefix+'More').textContent='さらに表示（残り'+Math.max(0,a.length-limit)+'件）';
- $(prefix+'FilterSummary').textContent='検索・絞り込み'+(q||category||priority?'（適用中）':'');
+ if(isMemo){const filtered=Boolean(q||category||priority||f!=='open'),changed=filtered||mode!=='smart';$('memoFilterSummary').textContent=filtered?'絞り込み中':mode!=='smart'?'並び替え中':'検索・表示';$('memoFilterSummary').classList.toggle('filter-on',changed)}
+ else $('taskFilterSummary').textContent='検索・絞り込み'+(q||category||priority?'（適用中）':'');
  document.querySelectorAll('#'+prefix+'Filter button').forEach(b=>{b.classList.toggle('active',b.dataset.filter===f);b.setAttribute('aria-pressed',String(b.dataset.filter===f))});
  if(!isMemo){
   const [y,m]=monthParts(taskCenter);$('taskYear').value=y;$('taskMonth').value=m;$('taskPeriod').hidden=taskScope!=='all';$('taskPeriodHint').hidden=taskScope!=='all';$('taskFilter').hidden=taskScope==='overdue';
@@ -462,7 +556,7 @@ $('saveCategory').onclick=()=>{if(loadFailed)return categoryError('先に保存�
 $('deleteCategory').onclick=()=>{if(loadFailed||!categoryEditing)return;const old=categoryEditing,n=items.filter(x=>x.category===old).length;if(!confirm('カテゴリー「'+old+'」を削除しますか？'+(n?' 使用中の'+n+'件は未分類になります。予定・ToDo自体は削除されません。':'')))return;const a=items.map(x=>x.category===old?{...x,category:'',categoryColor:'gray'}:x),c=categories.filter(x=>x.name!==old);if(persist(a,c)){categoryEditing='';renderAll();loadCategoryEditor();notify('カテゴリーを削除しました')}else categoryError('削除できませんでした。')};
 function renderSettings(){renderCategorySettings();const root=$('stats');root.replaceChildren();for(const t of ['memo','scheduled','event']){const el=make('div','stat');el.append(make('strong','',items.filter(x=>x.type===t).length),document.createTextNode(types[t]));root.append(el)}let when=prefs.lastBackup?new Date(prefs.lastBackup):null;$('lastBackup').textContent='最終バックアップ出力：'+(when&&!isNaN(when)?when.toLocaleString('ja-JP')+(prefs.lastBackupCount===null?'':' ／ '+prefs.lastBackupCount+'件'):'未実施');try{let raw=localStorage.getItem(PRE);$('undoRestore').hidden=!raw;if(raw){const p=JSON.parse(raw);$('preRestoreInfo').textContent='復元直前の自動バックアップ：'+p.items.length+'件（'+new Date(p.exportedAt).toLocaleString('ja-JP')+'）'}else $('preRestoreInfo').textContent=''}catch(e){$('undoRestore').hidden=true;$('preRestoreInfo').textContent=''}applyTheme();renderStartScreenChoice()}
 function renderAll(){$('memoQuickSave').disabled=loadFailed;syncCategoryOptions();renderAttention();renderCalendar();renderTasks('scheduled');renderTasks('memo');renderSettings();for(const [id,t] of [['taskBadge','scheduled'],['memoBadge','memo']]){const list=t==='scheduled'?scheduledRows():items.filter(x=>x.type===t),n=list.filter(x=>!x.done).length;$(id).textContent=n>99?'99+':n;$(id).hidden=!n}}
-function switchScreen(s){if(!['calendar','tasks','memo','settings'].includes(s))s='memo';screen=s;for(let name of ['calendar','tasks','memo','settings'])$(name+'Screen').hidden=name!==s;document.querySelectorAll('[data-screen]').forEach(b=>{let active=b.dataset.screen===s;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);renderAll()}
+function switchScreen(s){if(!['calendar','tasks','memo','settings'].includes(s))s='memo';screen=s;document.body.classList.toggle('memo-view',s==='memo');$('addMemo').hidden=s!=='memo';$('quickAdd').hidden=s==='memo';if(s==='memo')$('memoOptions').open=false;for(let name of ['calendar','tasks','memo','settings'])$(name+'Screen').hidden=name!==s;document.querySelectorAll('[data-screen]').forEach(b=>{let active=b.dataset.screen===s;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0);renderAll()}
 function revealTodayIfNeeded(){
  if(screen!=='calendar')return;
  // Keep the date visible even on small displays; do not unnecessarily scroll the header away.
@@ -490,7 +584,7 @@ for(const [prefix,type] of [['memo','memo'],['task','scheduled']]){
 }
 $('taskYear').onchange=$('taskMonth').onchange=()=>{taskCenter=clamp(Number($('taskYear').value)*12+Number($('taskMonth').value)-1);taskLimit=60;renderAll()};
 function idForNew(){return globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2)}
-function resetMemoFilters(){memoFilter='open';memoLimit=60;$('memoSearch').value='';$('memoCategoryFilter').value='';$('memoPriorityFilter').value=''}
+function resetMemoFilters(){memoFilter='open';memoLimit=60;$('memoOptions').open=false;$('memoSearch').value='';$('memoCategoryFilter').value='';$('memoPriorityFilter').value=''}
 $('memoQuickForm').onsubmit=e=>{e.preventDefault();const title=$('memoQuickTitle').value.trim(),err=$('memoQuickError');err.hidden=true;if(loadFailed||!title||title.length>200){err.textContent=loadFailed?'先に保存データを復元してください。':'タイトルを1〜200文字で入力してください。';err.hidden=false;return}const now=new Date().toISOString(),x={id:idForNew(),type:'memo',title,start:'',end:'',startTime:'',endTime:'',timing:'',notes:'',done:false,completedAt:'',created:now,updated:now,category:'',categoryColor:'gray',priority:'none',repeat:'none',repeatUntil:'',doneBy:{},pinned:false};if(persist([...items,x])){$('memoQuickTitle').value='';resetMemoFilters();renderAll();notify('メモToDoを保存しました')}else{err.textContent='保存できませんでした。入力内容は残っています。';err.hidden=false}};
 $('memoQuickTitle').oninput=()=>{$('memoQuickError').hidden=true};
 function quickDate(n){
@@ -542,7 +636,7 @@ function updateRepeatFields(){const repeat=$('repeatInput').value,isMemo=editTyp
 function setType(type){editType=type;const isMemo=type==='memo';if(!isMemo&&!$('startInput').value)$('startInput').value=actualToday();document.querySelectorAll('#typePicker button').forEach(b=>{b.classList.toggle('active',b.dataset.type===type);b.setAttribute('aria-pressed',String(b.dataset.type===type))});$('startLabel').textContent=isMemo?'参考開始日':'開始日';$('startBadge').textContent=isMemo?'任意':'必須';$('startBadge').className='field-badge '+(isMemo?'optional':'required');$('startField').className='field '+(isMemo?'optional-field':'required-field');$('startInput').required=!isMemo;$('quickMemoSave').hidden=!isMemo;$('typeHint').textContent=isMemo?'時期未定。参考日を入れてもカレンダーには表示されません。':type==='scheduled'?'日付または期間を指定。完了後もカレンダーに残ります。':'カレンダーに表示する予定。完了後もカレンダーに残ります。';$('dateHint').textContent=isMemo?'参考日・期間は空欄でも登録できます。':'終了日を省略すると開始日の1日だけに登録します。';$('timingField').hidden=!isMemo;$('priorityField').hidden=type==='event';updateRepeatFields()}
 function openEditor(type,date,id){if(loadFailed)return notify('保存データの復元が必要です。');quickDraftEditor=false;$('dateQuickHint').hidden=true;editing=id?items.find(x=>x.id===id):null;const x=editing;$('editTitle').textContent=x?(activeRepeat(x)?'繰り返し全体を編集':'登録内容を編集'):'新規登録';$('titleInput').value=x?.title||'';$('startInput').value=x?.start??(type==='memo'?'':date||selected);$('endInput').value=x?.end||'';$('startTime').value=x?.startTime||'';$('endTime').value=x?.endTime||'';$('timingInput').value=x?.timing||'';$('notesInput').value=x?.notes||'';$('categoryInput').value=x?.category||'';updateCategoryPreview();$('priorityInput').value=x?.priority||'none';$('repeatInput').value=x?.repeat||'none';$('repeatUntil').value=x?.repeatUntil||'';$('deleteItem').hidden=!x;$('formError').hidden=true;setType(x?.type||type);$('editor').hidden=false;document.body.style.overflow='hidden'}
 function closeEditor(){$('editor').hidden=true;document.body.style.overflow='';editing=null;quickDraftEditor=false}
-$('quickAdd').onclick=()=>{if(screen==='memo'){$('addMemo').onclick();return}openEditor(screen==='tasks'?'scheduled':'memo',screen==='tasks'?actualToday():undefined)};$('addForDay').onclick=()=>openEditor('scheduled',selected);$('addScheduled').onclick=()=>openEditor('scheduled',actualToday());$('addMemo').onclick=()=>{openEditor('memo');if(!$('editor').hidden){$('titleInput').value=$('memoQuickTitle').value;quickDraftEditor=!!$('memoQuickTitle').value}};$('closeEditor').onclick=closeEditor;$('editor').onclick=e=>{if(e.target===$('editor'))closeEditor()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('memoCompletion').hidden)closeMemoCompletion();else if(!$('editor').hidden)closeEditor()}});
+$('quickAdd').onclick=()=>{if(screen==='memo'){$('addMemo').onclick();return}openEditor(screen==='tasks'?'scheduled':'memo',screen==='tasks'?actualToday():undefined)};$('addForDay').onclick=()=>openEditor('scheduled',selected);$('addScheduled').onclick=()=>openEditor('scheduled',actualToday());$('addMemo').onclick=()=>{openEditor('memo');if(!$('editor').hidden){$('titleInput').value=$('memoQuickTitle').value;quickDraftEditor=!!$('memoQuickTitle').value}};$('closeEditor').onclick=closeEditor;$('editor').onclick=e=>{if(e.target===$('editor'))closeEditor()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('memoCompletion').hidden)closeMemoCompletion();else if(!$('memoActions').hidden)closeMemoActions();else if(!$('editor').hidden)closeEditor()}});
 document.querySelectorAll('#typePicker button').forEach(b=>b.onclick=()=>setType(b.dataset.type));$('repeatInput').onchange=updateRepeatFields;$('categoryInput').onchange=updateCategoryPreview;
 
 $('editForm').onsubmit=e=>{
